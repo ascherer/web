@@ -4,6 +4,12 @@ uses identifiers that \TeX will declare as macros.
 uses identifiers that \TeX\ will declare as macros.
 @z
 
+@x [48.1106] l.21973
+defined in a format file, but are not yet loaded intp memory---the |define|
+@y
+defined in a format file, but are not yet loaded into memory---the |define|
+@z
+
 @x [49.1188] l.23101
 for example, `\.{ (preloaded format=plain 1982.11.19)}', showing the year,
 @y
@@ -26,4 +32,16 @@ for example, `\.{(preloaded format=plain 1982.11.19)}', showing the year,
 \.{\HiTeXversion} that can be used to test whether the current engine is in fact \HiTeX.
 @y
 \.{\\HiTeXversion} that can be used to test whether the current engine is in fact \HiTeX.
+@z
+
+@x [70.1577] l.29103
+  @<initialize the color stack@>@,
+@y
+  @<initialize the color stack@>@;
+@z
+
+@x [136.1897] l.37615
+In respect to Unicode Math, \HiTeX\ follows the implementation of \XeTeX.
+@y
+In respect to Unicode Math, \HiTeX\ follows the implementation of \XeTeX,
 @z

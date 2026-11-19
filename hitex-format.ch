@@ -265,9 +265,9 @@ if (cur_val < 256) g_define(box_base+cur_val, box_ref, cur_box);
 @z
 
 @x [48.1106] l.21973
-defined in a format file, but are not yet loaded intp memory---the |define|
+defined in a format file, but are not yet loaded into memory---the |define|
 @y
-defined in a format file, but are not yet loaded intp memory---the |g_define|
+defined in a format file, but are not yet loaded into memory---the |g_define|
 @z
 
 @x [48.1106] l.21981
@@ -396,12 +396,6 @@ creation date (see \.{\\creationdate}).
 \.{\\creationdate}.
 @z
 
-@x [70.1577] l.29103
-  @<initialize the color stack@>@,
-@y
-  @<initialize the color stack@>@;
-@z
-
 @x [70.1577] l.29182
 	    { @<cases that flatten the color stack@>
 @y
@@ -420,11 +414,9 @@ while (true)
 loop@+
 @z
 
-@x [136.1897] l.37615
-In respect to Unicode Math, \HiTeX\ follows the implementation of \XeTeX.
+@x [136.1897] l.37616
 providing the following primitives:
 @y
-In respect to Unicode Math, \HiTeX\ follows the implementation of \XeTeX,
 providing the primitives
 @z
 
