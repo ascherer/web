@@ -5,6 +5,25 @@
 @s uint8_t int
 @s UTF_code int
 @s UTF8_code int
+
+@s hb_buffer_t int
+@s hb_codepoint_t int
+@s hb_face_t int
+@s hb_feature_t int
+@s hb_font_t int
+@s hb_glyph_extents_t int
+@s hb_glyph_info_t int
+@s hb_glyph_position_t int
+@s hb_language_t int
+@s hb_ot_math_glyph_part_t int
+@s hb_ot_math_glyph_variant_t int
+@s hb_position_t int
+@s hb_script_t int
+@s hb_segment_properties_t int
+@s hb_set_t int
+@s hb_subset_input_t int
+@s hb_tag_t int
+@s hb_unicode_funcs_t int
 @z
 @x [0.0] l.265
 @s to   do
@@ -104,6 +123,12 @@ into the value |name_of_file| that is used to open files. The present code
 @ The preliminary values of the index-offset variables |char_base|,
 @z
 
+@x [31.579] l.12108
+@t\4@>@<Declare procedures needed in |ship_out|@>@t@>@/
+@y
+@<Declare procedures needed in |ship_out|@>@t@>@;
+@z
+
 @x [35.659] l.13634
 by procedures with names
 like |make_fraction|, |make_radical|, etc. To illustrate
@@ -197,10 +222,34 @@ from the |inter_line_penalty| parameter, and from lines that end at
 from the parameter |inter_line_penalty|, and from lines that end at
 @z
 
+@x [40.828] l.17187
+found1:
+@y
+found1: @;
+@z
+
+@x [40.829] l.17226
+flush_list(init_list)
+@y
+flush_list(init_list)@;
+@z
+
+@x [41.867] l.17880
+not_found:
+@y
+not_found: @;
+@z
+
 @x [42.869] l.17902
 problem of creating the |hyf_distance|, |hyf_num|, and |hyf_next| arrays.
 @y
 problem of creating the arrays |hyf_distance|, |hyf_num|, and |hyf_next|.
+@z
+
+@x [42.876] l.18112
+@t\hskip10pt@>static trie_pointer @!trie_min[max_pattern_char+1];
+@y
+static trie_pointer @!trie_min[max_pattern_char+1];
 @z
 
 @x [45.931] l.19188
@@ -349,6 +398,18 @@ creation date (see \.{\\creationdate}).
 \.{\\creationdate}.
 @z
 
+@x [70.1577] l.29103
+  @<initialize the color stack@>@,
+@y
+  @<initialize the color stack@>@;
+@z
+
+@x [70.1577] l.29182
+	    { @<cases that flatten the color stack@>
+@y
+	    { @<cases that flatten the color stack@>@;
+@z
+
 @x [71.1590] l.29570
 @ Writing a color node to the output is simple.
 @y
@@ -376,4 +437,18 @@ providing the primitives
 @d is_var_family(A) == (math_class_field(A) == 7)
 
 @s class x
+@z
+
+@x [136.1917] l.38367
+  which could be usefull in some cases.
+
+@y
+  which could be usefull in some cases.
+
+@d MAPaA(X,Y) @[(uint32_t)c + (c_is_lower ? (X) - 'a' : (Y) - 'A')@]
+@z
+
+@x [136.1917] l.38406
+#define MAPaA(X,Y) (uint32_t)c + (c_is_lower ? (X) - 'a' : (Y) - 'A');
+@y
 @z
