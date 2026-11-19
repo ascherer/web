@@ -1,7 +1,6 @@
 @x [0.0] l.240
 @s uint8_t int
 @y
-@s int8_t int
 @s uint8_t int
 @s UTF_code int
 @s UTF8_code int
@@ -70,16 +69,6 @@ If |pre_break(p)==null|, |ex_hyphen_penalty| will be charged for this
 break.  Otherwise |hyphen_penalty| will be charged.  The texts will
 @z
 
-@x [10.150] l.3206
-@d kern_node 11 /*|type| of a kern node*/
-@d explicit 1 /*|subtype| of kern nodes from \.{\\kern} and \.{\\/}*/
-@y
-@s explicit true
-
-@d kern_node 11 /*|type| of a kern node*/
-@d explicit 1 /*|subtype| of kern nodes from \.{\\kern} and \.{\\/}*/
-@z
-
 @x [19.263] l.6011
 of the current group, when it should be
 @y
@@ -108,13 +97,6 @@ and `\.{\\muskip}' all having command code |internal_register|; they are
 into the |name_of_file| value that is used to open files. The present code
 @y
 into the value |name_of_file| that is used to open files. The present code
-@z
-
-@x [29.520] l.10844
-#ifdef @!INIT
-@y
-#ifdef @!INIT
-@+@t}\6\4\4{@>
 @z
 
 @x [30.561] l.11780
@@ -192,6 +174,12 @@ And their fields |glue_sign| and |glue_order| are pre-empted as well, since it
  link(head)=r; tail=r;
  pack_begin_line=0;
 @y
+@z
+
+@x [36.730] l.15282
+pack_begin_line=0
+@y
+pack_begin_line=0;
 @z
 
 @x [37.762] l.15912
@@ -315,6 +303,16 @@ case shorthand_def: {@+n=cur_chr;get_r_token();p=cur_cs;g_define(p, relax, utf32
 @y
   case math_char_def_code: {@+scan_math_char_int(); g_define(p, math_given, cur_val);
 @z
+@x [48.1113] l.22100
+      define(p, u_math_given, cur_val);
+@y
+      g_define(p, u_math_given, cur_val);
+@z
+@x [48.1113] l.22107
+        define(p, u_math_given, n);
+@y
+        g_define(p, u_math_given, n);
+@z
 @x [48.1113] l.22116
       define(p, j, cur_ptr);
 @y
@@ -436,7 +434,7 @@ providing the primitives
 @y
 @d is_var_family(A) == (math_class_field(A) == 7)
 
-@s class x
+@s class normal
 @z
 
 @x [136.1917] l.38367
