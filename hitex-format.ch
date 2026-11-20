@@ -85,24 +85,6 @@ and `\.{\\muskip}' all having command code |internal_register|; they are
 @<Declare procedures needed in |ship_out|@>@t@>@;
 @z
 
-@x [36.725] l.15163
-{ @<Handle an alignment that depends on |hsize| or |vsize|@>@;
-  pop_alignment();
-@y
-{ /*Handle an alignment that depends on |hsize| or |vsize|*/
- pointer r=get_node(align_node_size);
- save_ptr=save_ptr-2;pack_begin_line=-mode_line;
-
- type(r)=whatsit_node; subtype(r)=align_node;
- align_preamble(r)=preamble;
- align_list(r)=link(head);
- align_extent(r)=new_xdimen(saved(1),saved_hfactor(1),saved_vfactor(1));
- align_m(r)= saved(0);
- align_v(r)= (mode!=-vmode);
- link(head)=r; tail=r;
- pack_begin_line=0;
- pop_alignment();
-@z
 @x [36.725] l.15168
   and let |p| point to this prototype box@>;
   @<Set the glue in all the unset boxes of the current list@>;
@@ -118,22 +100,6 @@ and `\.{\\muskip}' all having command code |internal_register|; they are
 @y
 @<Insert the \(c)current list into its environment@>;
 } @#
-@z
-
-@x [36.726] l.15175
-@ @<Handle an alignment that depends on |hsize| or |vsize|@>=
- pointer r=get_node(align_node_size);
- save_ptr=save_ptr-2;pack_begin_line=-mode_line;
-
- type(r)=whatsit_node; subtype(r)=align_node;
- align_preamble(r)=preamble;
- align_list(r)=link(head);
- align_extent(r)=new_xdimen(saved(1),saved_hfactor(1),saved_vfactor(1));
- align_m(r)= saved(0);
- align_v(r)= (mode!=-vmode);
- link(head)=r; tail=r;
- pack_begin_line=0;
-@y
 @z
 
 @x [36.730] l.15282
