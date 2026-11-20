@@ -61,26 +61,6 @@ In order to make sure that the |character| code fits in a quarterword,
 In order to ensure that the |character| code fits in a quarterword,
 @z
 
-@x [10.140] l.3015
-If |pre_break(p)==null|, the |ex_hyphen_penalty| will be charged for this
-break.  Otherwise the |hyphen_penalty| will be charged.  The texts will
-@y
-If |pre_break(p)==null|, |ex_hyphen_penalty| will be charged for this
-break.  Otherwise |hyphen_penalty| will be charged.  The texts will
-@z
-
-@x [19.263] l.6011
-of the current group, when it should be
-@y
-of the current group and
-@z
-
-@x [25.366] l.8170
-necessary to insert a special `|dont_expand|' marker into \TeX's reading
-@y
-necessary to insert a special marker `|dont_expand|' into \TeX's reading
-@z
-
 @x [26.408] l.8817
 and `\.{\\muskip}' all having |internal_register| as their command code; they are
 @y
@@ -93,12 +73,6 @@ and `\.{\\muskip}' all having command code |internal_register|; they are
 \.{\\if\\noexpand} or \.{\\ifcat\\noexpand}. We use the fact that
 @z
 
-@x [29.514] l.10768
-into the |name_of_file| value that is used to open files. The present code
-@y
-into the value |name_of_file| that is used to open files. The present code
-@z
-
 @x [30.561] l.11780
 @ The preliminary settings of the index-offset variables |char_base|,
 @y
@@ -109,20 +83,6 @@ into the value |name_of_file| that is used to open files. The present code
 @t\4@>@<Declare procedures needed in |ship_out|@>@t@>@/
 @y
 @<Declare procedures needed in |ship_out|@>@t@>@;
-@z
-
-@x [35.659] l.13634
-by procedures with names
-like |make_fraction|, |make_radical|, etc. To illustrate
-@y
-by procedures
-like |make_fraction|, |make_radical|, etc. To illustrate
-@z
-
-@x [36.694] l.14625
-Their |glue_sign| and |glue_order| are pre-empted as well, since it
-@y
-And their fields |glue_sign| and |glue_order| are pre-empted as well, since it
 @z
 
 @x [36.725] l.15163
@@ -198,12 +158,6 @@ subarray |cur_active_width[2 dotdot 5]|, in units of points, fil, fill, and fill
 array |cur_active_width| at positions |[2 dotdot 5]|, in units of points, fil, fill, and filll.
 @z
 
-@x [38.802] l.16702
-@ Once the best sequence of breakpoints has been found (hurray), we call on the
-@y
-@ Once the best sequence of breakpoints has been found, we call on the
-@z
-
 @x [38.816] l.16920
 from the |inter_line_penalty| parameter, and from lines that end at
 @y
@@ -228,22 +182,10 @@ not_found:
 not_found: @;
 @z
 
-@x [42.869] l.17902
-problem of creating the |hyf_distance|, |hyf_num|, and |hyf_next| arrays.
-@y
-problem of creating the arrays |hyf_distance|, |hyf_num|, and |hyf_next|.
-@z
-
 @x [42.876] l.18112
 @t\hskip10pt@>static trie_pointer @!trie_min[max_pattern_char+1];
 @y
 static trie_pointer @!trie_min[max_pattern_char+1];
-@z
-
-@x [45.931] l.19188
-set it equal to |sf_code(cur_chr)|, except that it should never change
-@y
-set it equal to |sf_code|( |cur_chr|), except that it should never change
 @z
 
 @x [46.968] l.19859
@@ -376,18 +318,6 @@ define(u, set_font, f);eqtb[font_id_base+f]=eqtb[u];font_id_text(f)=t;
 g_define(u, set_font, f);eqtb[font_id_base+f]=eqtb[u];font_id_text(f)=t;
 @z
 
-@x [53.1416] l.27442
-command code |un_vbox| with \.{\\unvbox} and \.{\\unvcopy}, they are
-@y
-command code |un_vbox| with commands \.{\\unvbox} and \.{\\unvcopy}, they are
-@z
-
-@x [61.1465] l.27885
-an |ROM_undefined_primitive| that will allow an easy test.
-@y
-|ROM_undefined_primitive| that will allow an easy test.
-@z
-
 @x [64.1498] l.28151
 @ The \.{\\filemoddate} expands to a date with the same format as the
 creation date (see \.{\\creationdate}).
@@ -400,12 +330,6 @@ creation date (see \.{\\creationdate}).
 	    { @<cases that flatten the color stack@>
 @y
 	    { @<cases that flatten the color stack@>@;
-@z
-
-@x [71.1590] l.29570
-@ Writing a color node to the output is simple.
-@y
-@ Outputting a color node is simple.
 @z
 
 @x [135.1895] l.37494
