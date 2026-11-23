@@ -23,6 +23,8 @@
 @s hb_subset_input_t int
 @s hb_tag_t int
 @s hb_unicode_funcs_t int
+
+@s error normal @q Complement the 'CWEB coding trick' in section 104 @>
 @z
 @x [0.0] l.265
 @s to   do
@@ -46,8 +48,8 @@ typedef uint32_t nonnegative_integer; /*$0\le x<2^{31}$*/
 @d float_constant(A) ((double)(A)) /*convert |int| constant to |double|*/
 @#
 @d perror e@&r@&r@&o@&r /* this is a \.{CWEB} coding trick: */
-@f perror error /* `\&{perror}' will be equivalent to `\&{error}' */
-@f error x /* but `|error|' will not be treated as a reserved word */
+@f perror if /* `\&{perror}' will be formatted in boldface */
+@f error normal /* but `|error|' will not be treated as a reserved word */
 @z
 @x [7.104] l.2311
 #error  @=float type must have size 4@>
