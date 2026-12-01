@@ -36,12 +36,6 @@
 \pageno=\contentspagenumber \advance \pageno by \tocpages
 @z
 
-@x [7.96] l.2114
-typedef int32_t nonnegative_integer; /*$0\le x<2^{31}$*/
-@y
-typedef uint32_t nonnegative_integer; /*$0\le x<2^{31}$*/
-@z
-
 @x [7.104] l.2305
 @d float_constant(A) ((double)(A)) /*convert |int| constant to |double|*/
 @y
