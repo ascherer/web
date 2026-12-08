@@ -156,8 +156,7 @@ do
 	# Prepare local C/WEB sources
 	case $f in
 		hitex ) # Beautifications for HiTeX
-			tie -m $f.w $f.w $LOCALSTUFF/$f-bugs.ch \
-					$LOCALSTUFF/$f-format.ch
+			tie -m $f.w $f.w $LOCALSTUFF/$f-format.ch
 			$SED_I -e "$PURGE_OUTLINES" $f.w ;; # )
 
 		pdftex ) # FIX: several 'Overfull \hbox'es

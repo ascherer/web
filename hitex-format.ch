@@ -1,32 +1,17 @@
-@x [0.0] l.240
-@s uint8_t int
+@x [0.0] l.235
+@s dotdot TeX
 @y
-@s uint8_t int
-@s UTF_code int
-@s UTF8_code int
-
-@s hb_buffer_t int
-@s hb_codepoint_t int
-@s hb_face_t int
-@s hb_feature_t int
-@s hb_font_t int
-@s hb_glyph_extents_t int
-@s hb_glyph_info_t int
-@s hb_glyph_position_t int
-@s hb_language_t int
-@s hb_ot_math_glyph_part_t int
-@s hb_ot_math_glyph_variant_t int
-@s hb_position_t int
-@s hb_script_t int
-@s hb_segment_properties_t int
-@s hb_set_t int
-@s hb_subset_input_t int
-@s hb_tag_t int
-@s hb_unicode_funcs_t int
-
+@s dotdot TeX
 @s error normal @q Complement the 'CWEB coding trick' in section 104 @>
+@s MathMapping int
 @z
-@x [0.0] l.265
+@x [0.0] l.247
+@s hb_buffer_t int
+@y
+@s hb_blob_t int
+@s hb_buffer_t int
+@z
+@x [0.0] l.283
 @s to   do
 @y
 @s to   do
@@ -36,7 +21,15 @@
 \pageno=\contentspagenumber \advance \pageno by \tocpages
 @z
 
-@x [7.104] l.2305
+@x [4.44] l.1195
+  {@+if ((@<Character |k| cannot be printed@>))
+    {@+append_char('^');append_char('^');
+@y
+  {if ((@<Character |k| cannot be printed@>))
+    {append_char('^');append_char('^');
+@z
+
+@x [7.104] l.2323
 @d float_constant(A) ((double)(A)) /*convert |int| constant to |double|*/
 @y
 @d float_constant(A) ((double)(A)) /*convert |int| constant to |double|*/
@@ -45,66 +38,54 @@
 @f perror if /* `\&{perror}' will be formatted in boldface */
 @f error normal /* but `|error|' will not be treated as a reserved word */
 @z
-@x [7.104] l.2311
+@x [7.104] l.2329
 #error  @=float type must have size 4@>
 @y
 #perror @=float type must have size 4@>
 @z
 
-@x [10.129] l.2840
-In order to make sure that the |character| code fits in a quarterword,
+@x [19.273] l.6254
+if (cur_level==level_one)@t\1@>
 @y
-In order to ensure that the |character| code fits in a quarterword,
+if (cur_level==level_one)
 @z
 
-@x [26.408] l.8817
+@x [19.274] l.6287
+{@t\1@>xeq_level[p]=level_one;
+@y
+{xeq_level[p]=level_one;
+@z
+
+@x [26.408] l.8835
 and `\.{\\muskip}' all having |internal_register| as their command code; they are
 @y
 and `\.{\\muskip}' all having command code |internal_register|; they are
 @z
 
-@x [28.502] l.10517
+@x [28.502] l.10535
 \.{\\if\\noexpand} or following \.{\\ifcat\\noexpand}. We use the fact that
 @y
 \.{\\if\\noexpand} or \.{\\ifcat\\noexpand}. We use the fact that
 @z
 
-@x [30.561] l.11780
+@x [29.531] l.11052
+  {@+;wlog_cr;wlog("entering extended mode");
+@y
+  {@+wlog_cr;wlog("entering extended mode");
+@z
+@x [29.531] l.11055
+  {@+;wlog_cr;wlog("entering Prote mode");
+@y
+  {@+wlog_cr;wlog("entering Prote mode");
+@z
+
+@x [30.561] l.11798
 @ The preliminary settings of the index-offset variables |char_base|,
 @y
 @ The preliminary values of the index-offset variables |char_base|,
 @z
 
-@x [31.579] l.12108
-@t\4@>@<Declare procedures needed in |ship_out|@>@t@>@/
-@y
-@<Declare procedures needed in |ship_out|@>@t@>@;
-@z
-
-@x [36.725] l.15168
-  and let |p| point to this prototype box@>;
-  @<Set the glue in all the unset boxes of the current list@>;
-  flush_node_list(p);pop_alignment();
-@y
-  and let |p| point to this prototype box@>@;
-  @<Set the glue in all the unset boxes of the current list@>@;
-  flush_node_list(p);pop_alignment();
-@z
-@x [36.725] l.15172
-@<Insert the \(c)current list into its environment@>;
-} @/
-@y
-@<Insert the \(c)current list into its environment@>;
-} @#
-@z
-
-@x [36.730] l.15282
-pack_begin_line=0
-@y
-pack_begin_line=0;
-@z
-
-@x [37.762] l.15912
+@x [37.762] l.15934
 @ It is not necessary to create new active nodes having |minimal_demerits|
 greater than
 |minimum_demerits+abs(adj_demerits)|, since such active nodes will never
@@ -114,115 +95,91 @@ greater than
 |minimum_demerits| ${}+|abs(adj_demerits)|$, since such active nodes will never
 @z
 
-@x [37.778] l.16226
+@x [37.778] l.16248
 subarray |cur_active_width[2 dotdot 5]|, in units of points, fil, fill, and filll.
 @y
 array |cur_active_width| at positions |[2 dotdot 5]|, in units of points, fil, fill, and filll.
 @z
 
-@x [38.816] l.16920
+@x [38.816] l.16942
 from the |inter_line_penalty| parameter, and from lines that end at
 @y
 from the parameter |inter_line_penalty|, and from lines that end at
 @z
 
-@x [40.828] l.17187
-found1:
-@y
-found1: @;
-@z
-
-@x [40.829] l.17226
-flush_list(init_list)
-@y
-flush_list(init_list)@;
-@z
-
-@x [41.867] l.17880
-not_found:
-@y
-not_found: @;
-@z
-
-@x [42.876] l.18112
-@t\hskip10pt@>static trie_pointer @!trie_min[max_pattern_char+1];
-@y
-static trie_pointer @!trie_min[max_pattern_char+1];
-@z
-
-@x [46.968] l.19859
+@x [46.968] l.19881
 `\.{\\lower3.8pt\\hbox...}'
 @y
 `\.{\\lower3.8pt} \.{\\hbox...}'
 @z
 
-@x [46.974] l.20014
+@x [46.974] l.20036
 if (cur_val < 256) define(box_base+cur_val, box_ref, cur_box);
 @y
 if (cur_val < 256) g_define(box_base+cur_val, box_ref, cur_box);
 @z
 
-@x [48.1103] l.21934
+@x [48.1103] l.21956
 @d define(A, B, C) if (global) geq_define(A, B, C);@+else eq_define(A, B, C)
 @y
 @d g_define(A, B, C) if (global) geq_define(A, B, C);@+else eq_define(A, B, C)
 @z
 
-@x [48.1106] l.21973
+@x [48.1106] l.21995
 defined in a format file, but are not yet loaded into memory---the |define|
 @y
 defined in a format file, but are not yet loaded into memory---the |g_define|
 @z
 
-@x [48.1106] l.21981
+@x [48.1106] l.22003
   define(cur_font_loc, data, cur_chr);@+break;
 @y
   g_define(cur_font_loc, data, cur_chr);@+break;
 @z
 
-@x [48.1107] l.21995
+@x [48.1107] l.22017
   define(p, call+(a%4), def_ref);
 @y
   g_define(p, call+(a%4), def_ref);
 @z
 
-@x [48.1110] l.22026
+@x [48.1110] l.22048
   define(p, cur_cmd, cur_chr);
 @y
   g_define(p, cur_cmd, cur_chr);
 @z
 
-@x [48.1113] l.22090
+@x [48.1113] l.22112
 case shorthand_def: {@+n=cur_chr;get_r_token();p=cur_cs;define(p, relax, utf32_impossible_char);
 @y
 case shorthand_def: {@+n=cur_chr;get_r_token();p=cur_cs;g_define(p, relax, utf32_impossible_char);
 @z
-@x [48.1113] l.22093
+@x [48.1113] l.22115
   case char_def_code: {@+scan_char_num();define(p, char_given, cur_val);
 @y
   case char_def_code: {@+scan_char_num();g_define(p, char_given, cur_val);
 @z
-@x [48.1113] l.22095
+@x [48.1113] l.22117
   case math_char_def_code: {@+scan_math_char_int(); define(p, math_given, cur_val);
 @y
   case math_char_def_code: {@+scan_math_char_int(); g_define(p, math_given, cur_val);
 @z
-@x [48.1113] l.22100
+@x [48.1113] l.22122
       define(p, u_math_given, cur_val);
 @y
       g_define(p, u_math_given, cur_val);
 @z
-@x [48.1113] l.22107
+@x [48.1113] l.22129
         define(p, u_math_given, n);
 @y
         g_define(p, u_math_given, n);
 @z
-@x [48.1113] l.22116
+@x [48.1113] l.22138
       define(p, j, cur_ptr);
 @y
       g_define(p, j, cur_ptr);
 @z
-@x [48.1113] l.22120
+@x [48.1113] l.22142
     case count_def_code: define(p, assign_int, count_base+cur_val);@+break;
     case dimen_def_code: define(p, assign_dimen, scaled_base+cur_val);@+break;
     case skip_def_code: define(p, assign_glue, skip_base+cur_val);@+break;
@@ -236,19 +193,19 @@ case shorthand_def: {@+n=cur_chr;get_r_token();p=cur_cs;g_define(p, relax, utf32
     case toks_def_code: g_define(p, assign_toks, toks_base+cur_val);
 @z
 
-@x [48.1114] l.22140
+@x [48.1114] l.22162
   p=cur_cs;read_toks(n, p, j);define(p, call, cur_val);
 @y
   p=cur_cs;read_toks(n, p, j);g_define(p, call, cur_val);
 @z
 
-@x [48.1117] l.22210
+@x [48.1117] l.22232
   define(p, glue_ref, cur_val);
 @y
   g_define(p, glue_ref, cur_val);
 @z
 
-@x [48.1121] l.22310
+@x [48.1121] l.22332
   else if (p < math_code_base) define(p+cp, data, cur_val);
   else if (p < del_code_base) define(p+cp, data, hi(cur_val));
 @y
@@ -256,31 +213,37 @@ case shorthand_def: {@+n=cur_chr;get_r_token();p=cur_cs;g_define(p, relax, utf32
   else if (p < del_code_base) g_define(p+cp, data, hi(cur_val));
 @z
 
-@x [48.1123] l.22328
+@x [48.1123] l.22350
   scan_optional_equals();scan_font_ident();define(p, data, cur_val);
 @y
   scan_optional_equals();scan_font_ident();g_define(p, data, cur_val);
 @z
 
-@x [48.1137] l.22577
+@x [48.1137] l.22599
   define(q, shape_ref, p);
 @y
   g_define(q, shape_ref, p);
 @z
 
-@x [48.1146] l.22670
+@x [48.1146] l.22692
 define(u, set_font, null_font);scan_optional_equals();scan_font_name();
 @y
 g_define(u, set_font, null_font);scan_optional_equals();scan_font_name();
 @z
 
-@x [48.1146] l.22706
+@x [48.1146] l.22728
 define(u, set_font, f);eqtb[font_id_base+f]=eqtb[u];font_id_text(f)=t;
 @y
 g_define(u, set_font, f);eqtb[font_id_base+f]=eqtb[u];font_id_text(f)=t;
 @z
 
-@x [64.1498] l.28151
+@x [53.1368] l.26617
+found1:
+@y
+found1: @;
+@z
+
+@x [64.1498] l.28173
 @ The \.{\\filemoddate} expands to a date with the same format as the
 creation date (see \.{\\creationdate}).
 @y
@@ -288,43 +251,17 @@ creation date (see \.{\\creationdate}).
 \.{\\creationdate}.
 @z
 
-@x [70.1577] l.29182
-	    { @<cases that flatten the color stack@>
-@y
-	    { @<cases that flatten the color stack@>@;
-@z
-
-@x [135.1895] l.37494
-while (true)
-@y
-loop@+
-@z
-
-@x [136.1897] l.37616
+@x [136.1897] l.37638
 providing the following primitives:
 @y
 providing the primitives
 @z
 
-@x [136.1898] l.37679
+@x [136.1898] l.37701
 @d is_var_family(A) == (math_class_field(A) == 7)
 
 @y
 @d is_var_family(A) == (math_class_field(A) == 7)
 
 @s class normal
-@z
-
-@x [136.1917] l.38367
-  which could be usefull in some cases.
-
-@y
-  which could be usefull in some cases.
-
-@d MAPaA(X,Y) @[(uint32_t)c + (c_is_lower ? (X) - 'a' : (Y) - 'A')@]
-@z
-
-@x [136.1917] l.38406
-#define MAPaA(X,Y) (uint32_t)c + (c_is_lower ? (X) - 'a' : (Y) - 'A');
-@y
 @z
