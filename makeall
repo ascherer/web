@@ -287,11 +287,23 @@ s/{\\the\\pageno}/&{\\the\\toksE}/
 		# FIX: XeTeX uses '\pdfTeX' from section 114, which is not
 		# changed and thus 'disappears'; repeat in preamble.
 		# FIX: apply '\sanitizecommand' for bookmarks.
-		xetex ) $SED_I -e '/\\input xewebmac/d
+		xetex ) $SED_I -e 's/\\input xewebmac/\\input iftex.sty/
 /\\let\\maybe/i\
 \\def\\pdfTeX{pdf\\TeX}' $f.tex
 			$NEW && $SED_I -e '/\\def\\pdfTeX/a\
 \\ifpdf\\sanitizecommand\\pdfTeX{pdfTeX}\\fi
+/\\phantom{\#1}/a\
+  \\ifxetex
+/\\rlap{\\special{/a\
+  \\else\
+  \\pdfsave\
+  \\pdfsetmatrix{-1.0 0 0 1.0}%\
+  \\rlap{\#1}%\
+  \\pdfrestore\
+  \\fi
+s/available \(stretchability\)/\1/
+s/\(active nodes having\)/\1 value/
+s/\( or\) following/\1/
 /\\def\\eTeX/a\
 \\ifpdf\
 \\sanitizecommand\\eTeX{e-TeX}\
@@ -403,11 +415,11 @@ s/\\vbox{\\ninerm/&\\editorsnote\\readchanges\\medskip/' $f.tex ;; # }}
 
 		* ) # run TeX twice
 			if $PDFTOCFRONT || [ -n "$CHANGES" ]
-			then [ xetex = $f ] && $XETEX $f ||
-				( $DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f )
+			then # [ xetex = $f ] && $XETEX $f ||
+				$DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f
 			fi # only XeTeX can process XETEX.WEB
-			[ xetex = $f ] && $XETEX $f ||
-				( $DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f )
+			# [ xetex = $f ] && $XETEX $f ||
+				$DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f
 			$DVIPDFM && dvipdfm $f ;;
 	esac
 done
