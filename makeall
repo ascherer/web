@@ -415,12 +415,12 @@ s/\\vbox{\\ninerm/&\\editorsnote\\readchanges\\medskip/' $f.tex ;; # }}
 
 		* ) # run TeX twice
 			if $PDFTOCFRONT || [ -n "$CHANGES" ]
-			then # [ xetex = $f ] && $XETEX $f ||
-				$DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f
+			then [ xetex = $f ] && $XETEX $f ||
+				( $DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f )
 			fi # only XeTeX can process XETEX.WEB
-			# [ xetex = $f ] && $XETEX $f ||
-				$DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f
-			$DVIPDFM && dvipdfm $f ;;
+			[ xetex = $f ] && $XETEX $f ||
+				( $DVIPDFM && $TEX "\\let\\pdf=+\\input $f" || $TEX $f )
+			[ ! xetex = $f ] && $DVIPDFM && dvipdfm $f ;;
 	esac
 done
 
