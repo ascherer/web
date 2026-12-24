@@ -236,6 +236,12 @@ s/\\def\\rhead/\\gtitle=/
 /\\gtitle=/a\
   \\MN#1.\\vfill\\eject % begin starred section
 s/{\\the\\pageno}/&{\\the\\toksE}/
+s/available \(stretchability\)/\1/
+s/\(active nodes having\)/\1 value/
+s/\( or\) following/\1/
+s/\(screen,\) \(after that\)/\1 and \2/
+s/\(transition information into the\)/\1 fields/
+s/fields \(between adjacent\)/\1/
 /\\edef\\next/a\
   \\ifpdflua\\relax\\else\
   \\ifpdf\\special{pdf: outline 0 << /Title (\\the\\toksE) /Dest\
@@ -286,6 +292,7 @@ s/{\\the\\pageno}/&{\\the\\toksE}/
 		# FIX: purge obsolete macros from XeTeX.
 		# FIX: XeTeX uses '\pdfTeX' from section 114, which is not
 		# changed and thus 'disappears'; repeat in preamble.
+		# FIX: extend macro '\mirror' for use with pdfTeX.
 		# FIX: apply '\sanitizecommand' for bookmarks.
 		xetex ) $SED_I -e 's/\\input xewebmac/\\input iftex.sty/
 /\\let\\maybe/i\
@@ -301,9 +308,6 @@ s/{\\the\\pageno}/&{\\the\\toksE}/
   \\rlap{\#1}%\
   \\pdfrestore\
   \\fi
-s/available \(stretchability\)/\1/
-s/\(active nodes having\)/\1 value/
-s/\( or\) following/\1/
 /\\def\\eTeX/a\
 \\ifpdf\
 \\sanitizecommand\\eTeX{e-TeX}\
